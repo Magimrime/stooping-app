@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "stooping-app",
+    "name": "Stooping Club Berkeley",
     "slug": "stooping-app",
+    "scheme": "stooping",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +21,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-image",
+      [
+        "expo-notifications",
+        {
+          "color": "#4A7C59"
+        }
+      ]
+    ]
   }
 }

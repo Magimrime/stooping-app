@@ -2,11 +2,12 @@ import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Image } from "expo-image";
 import { useCallback, useEffect, useState } from "react";
-import { FlatList, Pressable, Text, View } from "react-native";
+import { FlatList, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { fetchCollections } from "../api/shopify";
+import Icon from "../components/Icon";
 import { ErrorView, Loading } from "../components/States";
-import { serif } from "../theme/colors";
+import { colors, serif } from "../theme/colors";
 import type { Collection, RootStackParamList } from "../types";
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
@@ -14,7 +15,13 @@ const BLURHASH = "L6Pj0^jE.AyE_3t7t7R**0o#DgR4";
 
 function CategoryCard({ item, onPress }: { item: Collection; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} className="flex-1 overflow-hidden rounded-2xl bg-brand-cream">
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.85}
+      accessibilityRole="button"
+      style={{ flex: 1 }}
+      className="overflow-hidden rounded-2xl bg-brand-cream"
+    >
       <View className="aspect-[4/3] w-full">
         {item.image ? (
           <Image
@@ -26,7 +33,7 @@ function CategoryCard({ item, onPress }: { item: Collection; onPress: () => void
           />
         ) : (
           <View className="h-full w-full items-center justify-center">
-            <Text className="text-3xl">🗂️</Text>
+            <Icon name="grid-outline" size={32} color={colors.inkFaint} />
           </View>
         )}
         <View className="absolute inset-0 bg-black/25" />
@@ -39,7 +46,7 @@ function CategoryCard({ item, onPress }: { item: Collection; onPress: () => void
           </Text>
         </View>
       </View>
-    </Pressable>
+    </TouchableOpacity>
   );
 }
 

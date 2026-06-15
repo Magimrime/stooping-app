@@ -1,6 +1,7 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Text, View } from "react-native";
 import { colors } from "../theme/colors";
+import Icon, { type IconName } from "../components/Icon";
 import { useOrder } from "../store/OrderProvider";
 import CollectionsScreen from "../screens/CollectionsScreen";
 import GridScreen from "../screens/GridScreen";
@@ -10,17 +11,17 @@ import type { MainTabParamList } from "../types";
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
-function TabIcon({ emoji, focused }: { emoji: string; focused: boolean }) {
-  return (
-    <Text style={{ fontSize: focused ? 24 : 20, opacity: focused ? 1 : 0.5 }}>{emoji}</Text>
+function tabIcon(base: IconName, filled: IconName) {
+  return ({ focused, color }: { focused: boolean; color: string }) => (
+    <Icon name={focused ? filled : base} size={24} color={color} />
   );
 }
 
-function OrderIcon({ focused }: { focused: boolean }) {
+function OrderIcon({ focused, color }: { focused: boolean; color: string }) {
   const { count } = useOrder();
   return (
     <View>
-      <TabIcon emoji="🧾" focused={focused} />
+      <Icon name={focused ? "receipt" : "receipt-outline"} size={24} color={color} />
       {count > 0 && (
         <View
           className="absolute -right-3 -top-1 min-w-[18px] items-center justify-center rounded-full bg-brand-green px-1"
@@ -48,7 +49,7 @@ export default function MainTabs() {
         component={GridScreen}
         options={{
           tabBarLabel: "Shop",
-          tabBarIcon: ({ focused }) => <TabIcon emoji="🛒" focused={focused} />,
+          tabBarIcon: tabIcon("storefront-outline", "storefront"),
         }}
       />
       <Tab.Screen
@@ -56,7 +57,7 @@ export default function MainTabs() {
         component={CollectionsScreen}
         options={{
           tabBarLabel: "Categories",
-          tabBarIcon: ({ focused }) => <TabIcon emoji="🗂️" focused={focused} />,
+          tabBarIcon: tabIcon("grid-outline", "grid"),
         }}
       />
       <Tab.Screen
@@ -64,7 +65,7 @@ export default function MainTabs() {
         component={StrollScreen}
         options={{
           tabBarLabel: "Stroll",
-          tabBarIcon: ({ focused }) => <TabIcon emoji="🎲" focused={focused} />,
+          tabBarIcon: tabIcon("shuffle-outline", "shuffle"),
         }}
       />
       <Tab.Screen
@@ -72,7 +73,7 @@ export default function MainTabs() {
         component={OrderScreen}
         options={{
           tabBarLabel: "Order",
-          tabBarIcon: ({ focused }) => <OrderIcon focused={focused} />,
+          tabBarIcon: ({ focused, color }) => <OrderIcon focused={focused} color={color} />,
         }}
       />
     </Tab.Navigator>

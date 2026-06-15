@@ -1,5 +1,5 @@
 import type { Collection, PageResult, Product } from "../types";
-import { cleanDescription, parseCondition } from "../lib/format";
+import { OFFLINE_MESSAGE, cleanDescription, parseCondition } from "../lib/format";
 
 // ---- Storefront API config (public token — safe to ship in the client) ----
 const STORE_DOMAIN = "stooping-club-berkeley.myshopify.com";
@@ -24,29 +24,59 @@ interface GraphQLResponse<T> {
   errors?: { message: string }[];
 }
 
+const MAX_ATTEMPTS = 3;
+const REQUEST_TIMEOUT_MS = 10000;
+
+const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 async function storefront<T>(
   query: string,
   variables?: Record<string, unknown>
 ): Promise<T> {
-  const res = await fetch(ENDPOINT, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Shopify-Storefront-Access-Token": STOREFRONT_TOKEN,
-    },
-    body: JSON.stringify({ query, variables }),
-  });
-  if (!res.ok) {
-    throw new Error(`Shopify request failed (${res.status})`);
+  let lastError: unknown;
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    if (attempt > 0) await delay(400 * attempt); // backoff between retries
+    let res: Response;
+    // Abort a hung request (e.g. a captive proxy that never responds) so we fail
+    // fast into the offline state instead of spinning forever.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    try {
+      res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Shopify-Storefront-Access-Token": STOREFRONT_TOKEN,
+        },
+        body: JSON.stringify({ query, variables }),
+        signal: controller.signal,
+      });
+    } catch (e) {
+      // Network / TLS / DNS / timeout — transient, so retry, then surface a friendly message.
+      lastError = e;
+      continue;
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (res.status >= 500 || res.status === 429) {
+      lastError = new Error(`Store request failed (${res.status})`);
+      continue; // server hiccup — retry
+    }
+    if (!res.ok) {
+      throw new Error(`Store request failed (${res.status})`);
+    }
+    const json = (await res.json()) as GraphQLResponse<T>;
+    if (json.errors?.length) {
+      throw new Error(json.errors.map((e) => e.message).join("; "));
+    }
+    if (!json.data) {
+      throw new Error("Store returned no data");
+    }
+    return json.data;
   }
-  const json = (await res.json()) as GraphQLResponse<T>;
-  if (json.errors?.length) {
-    throw new Error(json.errors.map((e) => e.message).join("; "));
-  }
-  if (!json.data) {
-    throw new Error("Shopify returned no data");
-  }
-  return json.data;
+  // All attempts failed — never expose the raw TLS/Java stack to the user.
+  void lastError;
+  throw new Error(OFFLINE_MESSAGE);
 }
 
 // ---- GraphQL shapes ----

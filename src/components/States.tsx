@@ -1,5 +1,8 @@
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native";
 import { colors } from "../theme/colors";
+import { friendlyError, isConnectionError } from "../lib/format";
+import Button from "./Button";
+import Icon from "./Icon";
 
 export function Loading({ label }: { label?: string }) {
   return (
@@ -11,17 +14,17 @@ export function Loading({ label }: { label?: string }) {
 }
 
 export function EmptyState({
-  emoji = "🧺",
+  icon = "basket-outline",
   title,
   subtitle,
 }: {
-  emoji?: string;
+  icon?: import("./Icon").IconName;
   title: string;
   subtitle?: string;
 }) {
   return (
-    <View className="flex-1 items-center justify-center gap-2 p-10">
-      <Text className="text-5xl">{emoji}</Text>
+    <View className="flex-1 items-center justify-center gap-3 p-10">
+      <Icon name={icon} size={52} color={colors.inkFaint} />
       <Text className="text-center text-lg font-bold text-[#1A1A1A]">{title}</Text>
       {subtitle ? (
         <Text className="text-center text-sm text-[#5C5C5C]">{subtitle}</Text>
@@ -37,22 +40,26 @@ export function ErrorView({
   message?: string;
   onRetry?: () => void;
 }) {
+  const offline = isConnectionError(message);
   return (
     <View className="flex-1 items-center justify-center gap-3 p-10">
-      <Text className="text-5xl">😵</Text>
+      <Icon
+        name={offline ? "cloud-offline-outline" : "sad-outline"}
+        size={52}
+        color={colors.inkFaint}
+      />
       <Text className="text-center text-lg font-bold text-[#1A1A1A]">
-        Something went sideways
+        {offline ? "No internet connection" : "Something went sideways"}
       </Text>
-      {message ? (
-        <Text className="text-center text-sm text-[#5C5C5C]">{message}</Text>
-      ) : null}
+      <Text className="text-center text-sm text-[#5C5C5C]">{friendlyError(message)}</Text>
       {onRetry ? (
-        <Pressable
+        <Button
+          label="Try again"
+          icon="refresh"
           onPress={onRetry}
-          className="mt-2 rounded-full bg-brand-green px-6 py-3"
-        >
-          <Text className="font-semibold text-white">Try again</Text>
-        </Pressable>
+          fullWidth={false}
+          className="mt-2"
+        />
       ) : null}
     </View>
   );

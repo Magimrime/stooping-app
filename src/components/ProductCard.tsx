@@ -1,7 +1,9 @@
 import { Image } from "expo-image";
-import { Pressable, Text, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
+import { colors } from "../theme/colors";
 import type { Product } from "../types";
 import Badge from "./Badge";
+import Icon from "./Icon";
 
 const BLURHASH = "L6Pj0^jE.AyE_3t7t7R**0o#DgR4";
 
@@ -13,16 +15,19 @@ export default function ProductCard({
   onPress: () => void;
 }) {
   return (
-    <Pressable
+    <TouchableOpacity
       onPress={onPress}
-      className="flex-1 overflow-hidden rounded-2xl bg-white"
+      activeOpacity={0.85}
+      accessibilityRole="button"
       style={{
+        flex: 1,
         shadowColor: "#000",
         shadowOpacity: 0.06,
         shadowRadius: 8,
         shadowOffset: { width: 0, height: 2 },
         elevation: 2,
       }}
+      className="overflow-hidden rounded-2xl bg-white"
     >
       <View className="aspect-square w-full bg-brand-cream">
         {product.image ? (
@@ -35,7 +40,7 @@ export default function ProductCard({
           />
         ) : (
           <View className="h-full w-full items-center justify-center">
-            <Text className="text-3xl">📦</Text>
+            <Icon name="cube-outline" size={36} color={colors.inkFaint} />
           </View>
         )}
         {!product.available && (
@@ -56,6 +61,6 @@ export default function ProductCard({
           ) : null}
         </View>
       </View>
-    </Pressable>
+    </TouchableOpacity>
   );
 }

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { IconButton } from "./Button";
 
 /** A simple slide-up bottom sheet with a dimmed backdrop. */
 export default function BottomSheet({
@@ -22,9 +23,7 @@ export default function BottomSheet({
       <View className="absolute bottom-0 left-0 right-0 max-h-[80%] rounded-t-3xl bg-white">
         <View className="flex-row items-center justify-between border-b border-[#ECEAE3] px-5 py-4">
           <Text className="text-lg font-extrabold text-[#1A1A1A]">{title}</Text>
-          <Pressable onPress={onClose} hitSlop={10}>
-            <Text className="text-2xl leading-6 text-[#9CA3AF]">✕</Text>
-          </Pressable>
+          <IconButton name="close" onPress={onClose} accessibilityLabel="Close" />
         </View>
         {children}
         {footer ? (

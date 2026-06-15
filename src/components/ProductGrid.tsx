@@ -72,10 +72,10 @@ export default function ProductGrid({
         />
       }
       onEndReachedThreshold={0.5}
-      onEndReached={onLoadMore}
+      onEndReached={items.length ? onLoadMore : undefined}
       ListEmptyComponent={renderEmpty()}
       ListFooterComponent={
-        loadingMore ? (
+        loadingMore && items.length ? (
           <View className="py-6">
             <ActivityIndicator color={colors.green} />
           </View>

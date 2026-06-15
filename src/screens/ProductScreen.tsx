@@ -4,18 +4,15 @@ import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";
 import { useEffect, useState } from "react";
-import {
-  Dimensions,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Dimensions, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { fetchProduct } from "../api/shopify";
 import { getRetailValue } from "../api/retailValue";
 import Badge from "../components/Badge";
+import Button from "../components/Button";
+import Icon from "../components/Icon";
 import { ErrorView, Loading } from "../components/States";
+import { colors } from "../theme/colors";
 import { originStory, retailMoney } from "../lib/format";
 import { useOrder } from "../store/OrderProvider";
 import type { Product, RootStackParamList } from "../types";
@@ -100,12 +97,13 @@ export default function ProductScreen() {
             </ScrollView>
           ) : (
             <View className="flex-1 items-center justify-center">
-              <Text className="text-6xl">📦</Text>
+              <Icon name="cube-outline" size={64} color={colors.inkFaint} />
             </View>
           )}
           {gallery.length > 1 && (
-            <View className="absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1">
-              <Text className="text-xs font-semibold text-white">{gallery.length} photos</Text>
+            <View className="absolute bottom-3 right-3 flex-row items-center gap-1 rounded-full bg-black/55 px-2.5 py-1">
+              <Icon name="images-outline" size={13} color="#fff" />
+              <Text className="text-xs font-semibold text-white">{gallery.length}</Text>
             </View>
           )}
         </View>
@@ -167,36 +165,22 @@ export default function ProductScreen() {
       {/* Sticky Add-to-order bar */}
       <SafeAreaView edges={["bottom"]} className="absolute bottom-0 left-0 right-0 bg-white">
         <View className="border-t border-[#ECEAE3] px-5 py-3">
-          <Pressable
+          <Button
+            label={
+              !product.available
+                ? "Out of stock"
+                : added
+                ? "Added to your order"
+                : "Add to order · Free"
+            }
+            icon={added ? "checkmark" : !product.available ? undefined : "add"}
+            variant={added ? "secondary" : "primary"}
             disabled={!product.available || added}
             onPress={() => {
               add(product);
               Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
             }}
-            className={`items-center rounded-full py-4 ${
-              !product.available
-                ? "bg-black/10"
-                : added
-                ? "bg-brand-green/20"
-                : "bg-brand-green"
-            }`}
-          >
-            <Text
-              className={`text-base font-bold ${
-                !product.available
-                  ? "text-[#9CA3AF]"
-                  : added
-                  ? "text-brand-green"
-                  : "text-white"
-              }`}
-            >
-              {!product.available
-                ? "Out of stock"
-                : added
-                ? "Added to your order ✓"
-                : "Add to order · Free"}
-            </Text>
-          </Pressable>
+          />
         </View>
       </SafeAreaView>
     </View>

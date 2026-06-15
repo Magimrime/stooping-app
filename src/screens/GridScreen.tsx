@@ -1,18 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { fetchCollections, fetchProductsAdvanced } from "../api/shopify";
 import BottomSheet from "../components/BottomSheet";
+import Button, { IconButton } from "../components/Button";
 import Checkbox from "../components/Checkbox";
+import Icon from "../components/Icon";
+import Pill from "../components/Pill";
 import ProductGrid from "../components/ProductGrid";
 import { useProductFeed } from "../hooks/useProductFeed";
-import { serif } from "../theme/colors";
+import { colors, serif } from "../theme/colors";
 import { SORT_OPTIONS, type Collection, type SortOption } from "../types";
 
 function Hero({
@@ -38,7 +35,7 @@ function Hero({
 
       <View className="mt-5 flex-row items-center gap-2">
         <View className="flex-1 flex-row items-center rounded-xl border border-[#E0DDD3] bg-white px-3">
-          <Text className="text-base text-[#9CA3AF]">🔍</Text>
+          <Icon name="search" size={18} color={colors.inkFaint} />
           <TextInput
             value={pending}
             onChangeText={setPending}
@@ -49,14 +46,16 @@ function Hero({
             className="flex-1 px-2 py-3 text-base text-[#1A1A1A]"
           />
           {pending.length > 0 && (
-            <Pressable onPress={() => setPending("")} hitSlop={8}>
-              <Text className="px-1 text-base text-[#9CA3AF]">✕</Text>
-            </Pressable>
+            <IconButton
+              name="close-circle"
+              size={18}
+              color={colors.inkFaint}
+              onPress={() => setPending("")}
+              accessibilityLabel="Clear search"
+            />
           )}
         </View>
-        <Pressable onPress={onSearch} className="rounded-xl bg-brand-green px-5 py-3">
-          <Text className="font-bold text-white">Search</Text>
-        </Pressable>
+        <Button label="Search" onPress={onSearch} size="md" rounded="xl" fullWidth={false} />
       </View>
     </View>
   );
@@ -84,23 +83,8 @@ function ControlsRow({
         {hasMore ? "+" : ""} {count === 1 ? "item" : "items"}
       </Text>
       <View className="flex-row gap-2">
-        <Pressable
-          onPress={onFilter}
-          className="flex-row items-center gap-1 rounded-full border border-[#E0DDD3] px-3 py-1.5"
-        >
-          <Text className="text-sm font-semibold text-[#1A1A1A]">Filter</Text>
-          {filterCount > 0 && (
-            <View className="h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-green px-1">
-              <Text className="text-[11px] font-bold text-white">{filterCount}</Text>
-            </View>
-          )}
-        </Pressable>
-        <Pressable
-          onPress={onSort}
-          className="flex-row items-center gap-1 rounded-full border border-[#E0DDD3] px-3 py-1.5"
-        >
-          <Text className="text-sm font-semibold text-[#1A1A1A]">Sort: {sortLabel}</Text>
-        </Pressable>
+        <Pill label="Filter" icon="options-outline" badge={filterCount} onPress={onFilter} />
+        <Pill label={`Sort: ${sortLabel}`} icon="swap-vertical" onPress={onSort} />
       </View>
     </View>
   );
@@ -165,14 +149,7 @@ export default function GridScreen() {
           contentContainerStyle={{ gap: 8 }}
         >
           {selectedTags.map((t) => (
-            <Pressable
-              key={t}
-              onPress={() => toggleTag(t)}
-              className="flex-row items-center gap-1 rounded-full bg-brand-green/10 px-3 py-1.5"
-            >
-              <Text className="text-sm font-semibold text-brand-green">{t}</Text>
-              <Text className="text-sm font-bold text-brand-green">✕</Text>
-            </Pressable>
+            <Pill key={t} label={t} trailingIcon="close" active onPress={() => toggleTag(t)} />
           ))}
         </ScrollView>
       )}
@@ -206,21 +183,24 @@ export default function GridScreen() {
         onClose={() => setFilterOpen(false)}
         footer={
           <View className="flex-row gap-3">
-            <Pressable
+            <Button
+              label="Clear all"
+              variant="secondary"
+              size="md"
+              fullWidth={false}
+              className="flex-1"
               onPress={() => {
                 setSelectedTags([]);
                 setIncludeSoldOut(false);
               }}
-              className="flex-1 items-center rounded-full border-2 border-brand-green py-3"
-            >
-              <Text className="font-bold text-brand-green">Clear all</Text>
-            </Pressable>
-            <Pressable
+            />
+            <Button
+              label="Show results"
+              size="md"
+              fullWidth={false}
+              className="flex-1"
               onPress={() => setFilterOpen(false)}
-              className="flex-1 items-center rounded-full bg-brand-green py-3"
-            >
-              <Text className="font-bold text-white">Show results</Text>
-            </Pressable>
+            />
           </View>
         }
       >
@@ -253,12 +233,13 @@ export default function GridScreen() {
           {SORT_OPTIONS.map((opt) => {
             const active = opt.label === sort.label;
             return (
-              <Pressable
+              <TouchableOpacity
                 key={opt.label}
                 onPress={() => {
                   setSort(opt);
                   setSortOpen(false);
                 }}
+                activeOpacity={0.6}
                 className="flex-row items-center justify-between border-b border-[#F0EEE7] py-4"
               >
                 <Text
@@ -266,8 +247,8 @@ export default function GridScreen() {
                 >
                   {opt.label}
                 </Text>
-                {active ? <Text className="text-brand-green">✓</Text> : null}
-              </Pressable>
+                {active ? <Icon name="checkmark" size={20} color={colors.green} /> : null}
+              </TouchableOpacity>
             );
           })}
         </View>

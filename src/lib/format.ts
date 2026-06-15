@@ -38,6 +38,28 @@ export function retailMoney(value: number): string {
   return `$${Math.round(value).toLocaleString("en-US")}`;
 }
 
+/** Shown whenever the device can't reach the network (no Wi-Fi / TLS / DNS / timeout). */
+export const OFFLINE_MESSAGE = "You're offline. Check your Wi-Fi or data connection and try again.";
+
+const CONNECTION_RE =
+  /ssl|tls|trust anchor|certif|handshake|fetch failed|network request failed|unable to resolve|timeout|timed out|econn|socket|cert ?path|connection|internet|wi-?fi|offline/i;
+
+/** True when an error is a connectivity failure rather than a real app error. */
+export function isConnectionError(e: unknown): boolean {
+  const raw = e instanceof Error ? e.message : typeof e === "string" ? e : "";
+  return !raw || CONNECTION_RE.test(raw);
+}
+
+/**
+ * Turn any thrown value into a friendly, user-safe message. Connection failures
+ * (TLS, DNS, timeouts, native stack traces) collapse to {@link OFFLINE_MESSAGE} so
+ * the raw Java/SSL exception never reaches the screen.
+ */
+export function friendlyError(e: unknown): string {
+  if (isConnectionError(e)) return OFFLINE_MESSAGE;
+  return e instanceof Error ? e.message : String(e);
+}
+
 /** Deterministic small hash so per-item flavor text is stable across renders. */
 function hashString(s: string): number {
   let h = 0;

@@ -3,11 +3,14 @@ import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";
 import { useCallback, useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { fetchStrollPool, pickRandom } from "../api/shopify";
 import Badge from "../components/Badge";
+import Button from "../components/Button";
+import Icon from "../components/Icon";
 import { ErrorView, Loading } from "../components/States";
+import { colors, serif } from "../theme/colors";
 import { originStory } from "../lib/format";
 import { useOrder } from "../store/OrderProvider";
 import type { Product, RootStackParamList } from "../types";
@@ -62,12 +65,13 @@ export default function StrollScreen() {
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-[#FBF9F3]">
       <View className="px-5 pt-2">
-        <Text className="text-2xl font-extrabold text-[#1A1A1A]">Stroll</Text>
+        <Text className="text-3xl text-[#1A1A1A]" style={{ fontFamily: serif }}>Stroll</Text>
         <Text className="text-sm text-[#5C5C5C]">One curb find at a time.</Text>
       </View>
 
       <View className="flex-1 justify-center px-5">
-        <Pressable
+        <TouchableOpacity
+          activeOpacity={0.92}
           onPress={() =>
             navigation.navigate("Product", { handle: current.handle, title: current.title })
           }
@@ -91,7 +95,7 @@ export default function StrollScreen() {
               />
             ) : (
               <View className="h-full w-full items-center justify-center">
-                <Text className="text-5xl">📦</Text>
+                <Icon name="cube-outline" size={52} color={colors.inkFaint} />
               </View>
             )}
           </View>
@@ -105,32 +109,30 @@ export default function StrollScreen() {
               “{originStory(current.id, current.tags, current.condition)}”
             </Text>
           </View>
-        </Pressable>
+        </TouchableOpacity>
       </View>
 
       <View className="flex-row gap-3 px-5 pb-4">
-        <Pressable
-          onPress={() => {
-            if (!added) {
-              add(current);
-              Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-            }
-          }}
+        <Button
+          label={added ? "In your order" : "Add to order"}
+          icon={added ? "checkmark" : "add"}
+          variant={added ? "secondary" : "primary"}
           disabled={added}
-          className={`flex-1 items-center rounded-full py-4 ${
-            added ? "bg-brand-green/20" : "bg-brand-green"
-          }`}
-        >
-          <Text className={`font-bold ${added ? "text-brand-green" : "text-white"}`}>
-            {added ? "In your order ✓" : "Add to order"}
-          </Text>
-        </Pressable>
-        <Pressable
+          fullWidth={false}
+          className="flex-1"
+          onPress={() => {
+            add(current);
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+          }}
+        />
+        <Button
+          label="Next find"
+          icon="shuffle"
+          variant="secondary"
+          fullWidth={false}
+          className="flex-1"
           onPress={next}
-          className="flex-1 items-center rounded-full border-2 border-brand-green py-4"
-        >
-          <Text className="font-bold text-brand-green">Next find →</Text>
-        </Pressable>
+        />
       </View>
     </SafeAreaView>
   );

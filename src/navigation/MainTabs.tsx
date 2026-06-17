@@ -1,12 +1,9 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Text, View } from "react-native";
-import { colors } from "../theme/colors";
-import Icon, { type IconName } from "../components/Icon";
-import { useOrder } from "../store/OrderProvider";
-import CollectionsScreen from "../screens/CollectionsScreen";
-import GridScreen from "../screens/GridScreen";
-import OrderScreen from "../screens/OrderScreen";
-import StrollScreen from "../screens/StrollScreen";
+import type { BottomTabBarButtonProps } from "@react-navigation/bottom-tabs";
+import { Pressable } from "react-native";
+import { colors } from "../theme";
+import { Icon, type IconName } from "../components";
+import { CollectionsScreen, GridScreen, HomeScreen, StrollScreen } from "../screens";
 import type { MainTabParamList } from "../types";
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -17,20 +14,29 @@ function tabIcon(base: IconName, filled: IconName) {
   );
 }
 
-function OrderIcon({ focused, color }: { focused: boolean; color: string }) {
-  const { count } = useOrder();
+// Subtle, contained press feedback — replaces the default full-tab ripple.
+function TabBarButton({
+  children,
+  style,
+  onPress,
+  onLongPress,
+  accessibilityState,
+  accessibilityLabel,
+  testID,
+}: BottomTabBarButtonProps) {
   return (
-    <View>
-      <Icon name={focused ? "receipt" : "receipt-outline"} size={24} color={color} />
-      {count > 0 && (
-        <View
-          className="absolute -right-3 -top-1 min-w-[18px] items-center justify-center rounded-full bg-brand-green px-1"
-          style={{ height: 18 }}
-        >
-          <Text className="text-[10px] font-bold text-white">{count}</Text>
-        </View>
-      )}
-    </View>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={accessibilityState}
+      accessibilityLabel={accessibilityLabel}
+      testID={testID}
+      onPress={onPress}
+      onLongPress={onLongPress}
+      android_ripple={null}
+      style={({ pressed }) => [style, { opacity: pressed ? 0.6 : 1 }]}
+    >
+      {children}
+    </Pressable>
   );
 }
 
@@ -42,39 +48,28 @@ export default function MainTabs() {
         tabBarStyle: { backgroundColor: "#fff", borderTopColor: colors.line },
         tabBarActiveTintColor: colors.green,
         tabBarInactiveTintColor: colors.inkFaint,
+        tabBarButton: (props) => <TabBarButton {...props} />,
       }}
     >
       <Tab.Screen
+        name="Home"
+        component={HomeScreen}
+        options={{ tabBarLabel: "Home", tabBarIcon: tabIcon("home-outline", "home") }}
+      />
+      <Tab.Screen
         name="Grid"
         component={GridScreen}
-        options={{
-          tabBarLabel: "Shop",
-          tabBarIcon: tabIcon("storefront-outline", "storefront"),
-        }}
+        options={{ tabBarLabel: "Shop", tabBarIcon: tabIcon("storefront-outline", "storefront") }}
       />
       <Tab.Screen
         name="Collections"
         component={CollectionsScreen}
-        options={{
-          tabBarLabel: "Categories",
-          tabBarIcon: tabIcon("grid-outline", "grid"),
-        }}
+        options={{ tabBarLabel: "Categories", tabBarIcon: tabIcon("grid-outline", "grid") }}
       />
       <Tab.Screen
         name="Stroll"
         component={StrollScreen}
-        options={{
-          tabBarLabel: "Stroll",
-          tabBarIcon: tabIcon("shuffle-outline", "shuffle"),
-        }}
-      />
-      <Tab.Screen
-        name="Order"
-        component={OrderScreen}
-        options={{
-          tabBarLabel: "Order",
-          tabBarIcon: ({ focused, color }) => <OrderIcon focused={focused} color={color} />,
-        }}
+        options={{ tabBarLabel: "Stroll", tabBarIcon: tabIcon("shuffle-outline", "shuffle") }}
       />
     </Tab.Navigator>
   );

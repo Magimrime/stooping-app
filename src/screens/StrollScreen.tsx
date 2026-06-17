@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { fetchStrollPool, pickRandom } from "../api/shopify";
+import AppHeader from "../components/AppHeader";
 import Badge from "../components/Badge";
 import Button from "../components/Button";
 import Icon from "../components/Icon";
@@ -64,7 +65,8 @@ export default function StrollScreen() {
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-[#FBF9F3]">
-      <View className="px-5 pt-2">
+      <AppHeader />
+      <View className="px-5 pb-1 pt-3">
         <Text className="text-3xl text-[#1A1A1A]" style={{ fontFamily: serif }}>Stroll</Text>
         <Text className="text-sm text-[#5C5C5C]">One curb find at a time.</Text>
       </View>

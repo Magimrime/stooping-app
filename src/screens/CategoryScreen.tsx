@@ -2,18 +2,19 @@ import type { RouteProp } from "@react-navigation/native";
 import { useRoute } from "@react-navigation/native";
 import { useCallback } from "react";
 import { View } from "react-native";
-import { fetchCollectionProducts } from "../api/shopify";
+import { fetchProductsAdvanced } from "../api/shopify";
 import ProductGrid from "../components/ProductGrid";
 import { useProductFeed } from "../hooks/useProductFeed";
 import type { RootStackParamList } from "../types";
 
 type Rt = RouteProp<RootStackParamList, "Category">;
 
-/** A single category's products, reached by tapping a Collections card. */
+/** A single category's products (filtered by tag, matching the website's facets). */
 export default function CategoryScreen() {
   const { handle, title } = useRoute<Rt>().params;
   const fetcher = useCallback(
-    (after?: string | null) => fetchCollectionProducts(handle, after),
+    (after?: string | null) =>
+      fetchProductsAdvanced({ tags: [handle], includeSoldOut: true, after }),
     [handle]
   );
   const feed = useProductFeed(fetcher);

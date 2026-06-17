@@ -54,7 +54,7 @@ export default function OrderConfirmedScreen() {
     }
   };
 
-  const goHome = () => navigation.navigate("Tabs");
+  const goHome = () => navigation.navigate("Tabs", { screen: "Home" });
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -88,8 +88,11 @@ export default function OrderConfirmedScreen() {
         </View>
       </View>
 
-      <View className="gap-3 px-6 pb-8">
-        <Button label="View on Shopify" icon="open-outline" onPress={openCheckout} />
+      <View className="gap-2 px-6 pb-8">
+        <Text className="mb-1 text-center text-xs text-[#9CA3AF]">
+          Finish the free checkout on Shopify to send your reservation to the store.
+        </Text>
+        <Button label="Complete free checkout" icon="open-outline" onPress={openCheckout} />
         <Button
           label={demoSent ? "Reminder on its way" : "Preview a pickup reminder"}
           icon={demoSent ? "checkmark" : "notifications-outline"}

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { fetchCollections, fetchProductsAdvanced } from "../api/shopify";
+import { fetchCategories, fetchProductsAdvanced } from "../api/shopify";
+import AppHeader from "../components/AppHeader";
 import BottomSheet from "../components/BottomSheet";
 import Button, { IconButton } from "../components/Button";
 import Checkbox from "../components/Checkbox";
@@ -101,7 +102,7 @@ export default function GridScreen() {
   const [sortOpen, setSortOpen] = useState(false);
 
   useEffect(() => {
-    fetchCollections()
+    fetchCategories()
       .then(setCategories)
       .catch(() => {});
   }, []);
@@ -158,6 +159,7 @@ export default function GridScreen() {
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-white">
+      <AppHeader />
       <ProductGrid
         items={feed.items}
         loading={feed.loading}

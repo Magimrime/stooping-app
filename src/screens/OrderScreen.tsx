@@ -10,7 +10,7 @@ import { EmptyState } from "../components/States";
 import { useToast } from "../components/Toast";
 import { friendlyError } from "../lib/format";
 import { PICKUP_INFO } from "../lib/notifications";
-import { colors, serif } from "../theme/colors";
+import { colors } from "../theme/colors";
 import { useOrder } from "../store/OrderProvider";
 import type { OrderItem, RootStackParamList } from "../types";
 
@@ -114,25 +114,19 @@ export default function OrderScreen() {
 
   if (!items.length) {
     return (
-      <SafeAreaView edges={["top"]} className="flex-1 bg-[#FBF9F3]">
-        <View className="px-5 pt-2">
-          <Text className="text-3xl text-[#1A1A1A]" style={{ fontFamily: serif }}>
-            Your order
-          </Text>
-        </View>
+      <View className="flex-1 bg-white">
         <EmptyState
-          icon="bag-handle-outline"
+          mascot
           title="Your order is empty"
           subtitle="Find something you love and add it — it's free."
         />
-      </SafeAreaView>
+      </View>
     );
   }
 
   return (
-    <SafeAreaView edges={["top"]} className="flex-1 bg-white">
-      <View className="px-5 pb-1 pt-2">
-        <Text className="text-2xl font-extrabold text-[#1A1A1A]">Your order</Text>
+    <View className="flex-1 bg-white">
+      <View className="px-5 pb-1 pt-3">
         <Text className="text-sm text-[#5C5C5C]">
           {count} {count === 1 ? "item" : "items"} reserved · $0.00 total
         </Text>
@@ -155,6 +149,6 @@ export default function OrderScreen() {
           />
         </View>
       </SafeAreaView>
-    </SafeAreaView>
+    </View>
   );
 }

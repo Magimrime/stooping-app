@@ -78,16 +78,22 @@ export interface PageResult<T> {
 
 // ---- Navigation param lists ----
 
-export type RootStackParamList = {
-  Tabs: undefined;
-  Category: { handle: string; title: string };
-  Product: { handle: string; title?: string };
-  OrderConfirmed: { orderNumber: string; checkoutUrl: string };
-};
+import type { NavigatorScreenParams } from "@react-navigation/native";
 
 export type MainTabParamList = {
+  Home: undefined;
   Grid: undefined;
   Collections: undefined;
   Stroll: undefined;
+};
+
+export type RootStackParamList = {
+  Tabs: NavigatorScreenParams<MainTabParamList>;
+  Category: { handle: string; title: string };
+  Product: { handle: string; title?: string };
   Order: undefined;
+  Account: undefined;
+  About: undefined;
+  Donate: undefined;
+  OrderConfirmed: { orderNumber: string; checkoutUrl: string };
 };

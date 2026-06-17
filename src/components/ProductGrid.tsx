@@ -43,7 +43,7 @@ export default function ProductGrid({
   const renderEmpty = () => {
     if (loading) return <Loading label="Loading the latest finds…" />;
     if (error) return <ErrorView message={error} onRetry={onRetry} />;
-    return <EmptyState title={emptyTitle} subtitle={emptySubtitle} />;
+    return <EmptyState mascot title={emptyTitle} subtitle={emptySubtitle} />;
   };
 
   return (

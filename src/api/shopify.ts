@@ -238,6 +238,51 @@ export async function fetchCollections(): Promise<Collection[]> {
     }));
 }
 
+/**
+ * The store's real categories come from product TAGS (this is what the website's
+ * category filter uses), not Shopify collections. We list the tags and borrow a
+ * representative image from the matching collection where one exists.
+ */
+export async function fetchCategories(): Promise<Collection[]> {
+  const data = await storefront<{
+    productTags: { edges: { node: string }[] };
+    collections: {
+      edges: {
+        node: {
+          title: string;
+          image: { url: string } | null;
+          products: { edges: { node: { featuredImage: { url: string } | null } }[] };
+        };
+      }[];
+    };
+  }>(
+    `query Categories {
+      productTags(first: 100) { edges { node } }
+      collections(first: 50) {
+        edges {
+          node {
+            title
+            image { url }
+            products(first: 1) { edges { node { featuredImage { url } } } }
+          }
+        }
+      }
+    }`
+  );
+
+  const imageByTitle = new Map<string, string>();
+  for (const { node } of data.collections.edges) {
+    const url = node.image?.url ?? node.products.edges[0]?.node.featuredImage?.url;
+    if (url) imageByTitle.set(node.title, url);
+  }
+
+  return data.productTags.edges
+    .map((e) => e.node)
+    .filter((t) => t && t.trim().length > 0)
+    .sort((a, b) => a.localeCompare(b))
+    .map((tag) => ({ id: tag, title: tag, handle: tag, image: imageByTitle.get(tag) }));
+}
+
 // ---- Website-style Shop feed: search + multi-category + sort + availability ----
 
 export interface ProductQueryOptions {

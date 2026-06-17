@@ -1,9 +1,15 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { colors } from "../theme/colors";
+import { colors } from "../theme";
 import MainTabs from "./MainTabs";
-import CategoryScreen from "../screens/CategoryScreen";
-import OrderConfirmedScreen from "../screens/OrderConfirmedScreen";
-import ProductScreen from "../screens/ProductScreen";
+import {
+  AboutScreen,
+  AccountScreen,
+  CategoryScreen,
+  DonateScreen,
+  OrderConfirmedScreen,
+  OrderScreen,
+  ProductScreen,
+} from "../screens";
 import type { RootStackParamList } from "../types";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -29,6 +35,26 @@ export default function RootNavigator() {
         name="Product"
         component={ProductScreen}
         options={({ route }) => ({ title: route.params.title ?? "Item", headerBackTitle: "Back" })}
+      />
+      <Stack.Screen
+        name="Order"
+        component={OrderScreen}
+        options={{ title: "Your order", headerBackTitle: "Back" }}
+      />
+      <Stack.Screen
+        name="Account"
+        component={AccountScreen}
+        options={{ title: "Account", headerBackTitle: "Back" }}
+      />
+      <Stack.Screen
+        name="About"
+        component={AboutScreen}
+        options={{ title: "About", headerBackTitle: "Back" }}
+      />
+      <Stack.Screen
+        name="Donate"
+        component={DonateScreen}
+        options={{ title: "Donate", headerBackTitle: "Back" }}
       />
       <Stack.Screen
         name="OrderConfirmed"

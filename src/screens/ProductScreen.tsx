@@ -1,7 +1,6 @@
 import type { RouteProp } from "@react-navigation/native";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";
 import { useEffect, useState } from "react";
 import { Dimensions, ScrollView, Text, View } from "react-native";
@@ -10,16 +9,14 @@ import { fetchProduct } from "../api/shopify";
 import { getRetailValue } from "../api/retailValue";
 import Badge from "../components/Badge";
 import Button from "../components/Button";
-import Icon from "../components/Icon";
+import ProductGallery from "../components/ProductGallery";
 import { ErrorView, Loading } from "../components/States";
-import { colors } from "../theme/colors";
 import { originStory, retailMoney } from "../lib/format";
 import { useOrder } from "../store/OrderProvider";
 import type { Product, RootStackParamList } from "../types";
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 type Rt = RouteProp<RootStackParamList, "Product">;
-const BLURHASH = "L6Pj0^jE.AyE_3t7t7R**0o#DgR4";
 const { width } = Dimensions.get("window");
 
 function Spec({ label, value }: { label: string; value: string }) {
@@ -80,33 +77,8 @@ export default function ProductScreen() {
   return (
     <View className="flex-1 bg-white">
       <ScrollView contentContainerStyle={{ paddingBottom: 120 }} showsVerticalScrollIndicator={false}>
-        {/* Image gallery */}
-        <View className="bg-brand-cream" style={{ width, height: width }}>
-          {gallery.length ? (
-            <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false}>
-              {gallery.map((uri, i) => (
-                <Image
-                  key={`${uri}-${i}`}
-                  source={{ uri }}
-                  placeholder={{ blurhash: BLURHASH }}
-                  contentFit="cover"
-                  transition={200}
-                  style={{ width, height: width }}
-                />
-              ))}
-            </ScrollView>
-          ) : (
-            <View className="flex-1 items-center justify-center">
-              <Icon name="cube-outline" size={64} color={colors.inkFaint} />
-            </View>
-          )}
-          {gallery.length > 1 && (
-            <View className="absolute bottom-3 right-3 flex-row items-center gap-1 rounded-full bg-black/55 px-2.5 py-1">
-              <Icon name="images-outline" size={13} color="#fff" />
-              <Text className="text-xs font-semibold text-white">{gallery.length}</Text>
-            </View>
-          )}
-        </View>
+        {/* Image gallery — swipe between photos, double-tap to zoom */}
+        <ProductGallery images={gallery} size={width} />
 
         <View className="gap-4 px-5 pt-5">
           {/* Tags */}

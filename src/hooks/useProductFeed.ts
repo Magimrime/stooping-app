@@ -1,3 +1,4 @@
+import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PageResult, Product } from "../types";
 
@@ -64,6 +65,19 @@ export function useProductFeed(fetcher: Fetcher): FeedState {
     hasNext.current = true;
     load("initial");
   }, [fetcher]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Keep inventory fresh: silently refresh each time the screen regains focus
+  // (skips the very first focus, which the mount effect already handled).
+  const firstFocus = useRef(true);
+  useFocusEffect(
+    useCallback(() => {
+      if (firstFocus.current) {
+        firstFocus.current = false;
+        return;
+      }
+      load("refresh");
+    }, [load])
+  );
 
   return {
     items,

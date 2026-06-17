@@ -4,9 +4,9 @@ import { NavigationContainer } from "@react-navigation/native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import RootNavigator from "./src/navigation/RootNavigator";
-import { OrderProvider } from "./src/store/OrderProvider";
-import { ToastProvider } from "./src/components/Toast";
-import { configureNotifications, ensurePermission } from "./src/lib/notifications";
+import { OrderProvider } from "./src/store";
+import { ToastProvider } from "./src/components";
+import { configureNotifications, ensurePermission } from "./src/lib";
 
 export default function App() {
   useEffect(() => {

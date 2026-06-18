@@ -8,8 +8,23 @@ Built for the Stooping Club App Challenge with React Native and Expo.
 
 ---
 
+## Install on Android
+
+The app is published as a downloadable Android build, so you can install the real, fully functional app — custom icon, pickup notifications, and all — with no local setup.
+
+On an Android phone, scan this QR code (or open the [install page](https://expo.dev/accounts/magimrime/projects/stooping-app/builds/31a9523e-f74b-4f84-8106-01cac1a9b9b7)), then tap **Install** and open the downloaded APK. You may need to allow installing from your browser the first time.
+
+<img src="assets/android-install-qr.png" alt="Scan to install Stooping Club Berkeley on Android" width="220" />
+
+Prefer a direct download? Grab the APK here: **[stooping-club-berkeley.apk](https://expo.dev/artifacts/eas/xyiJyEJ_EN0f-LDAYfVuMVGK4dEknSgaBC_Vm36HFKw.apk)**
+
+> **On an iPhone?** A hosted iOS install needs a paid Apple Developer account, so it is not included here. To try the app on iOS, run it locally with `npx expo start` and open it in Expo Go (see [Getting started](#getting-started)), or watch the [demo video](https://www.youtube.com/watch?v=DljkuWAicrY).
+
+---
+
 ## Table of contents
 
+- [Install on Android](#install-on-android)
 - [Overview](#overview)
 - [Feature highlights](#feature-highlights)
 - [Screens and flows](#screens-and-flows)
@@ -194,6 +209,13 @@ Most folders expose a barrel index file, so imports stay short, for example `imp
 
 ## Getting started
 
+The full source lives on GitHub: **[github.com/Magimrime/stooping-app](https://github.com/Magimrime/stooping-app)** — [download it as a ZIP](https://github.com/Magimrime/stooping-app/archive/refs/heads/master.zip), or clone it:
+
+```
+git clone https://github.com/Magimrime/stooping-app.git
+cd stooping-app
+```
+
 Requirements: Node, the Expo CLI (used through npx), and either the Expo Go app on a phone or an Android or iOS emulator.
 
 Install dependencies:
@@ -214,6 +236,14 @@ To run a full development build (recommended for notifications and the custom ap
 
 ```
 npx expo run:android
+```
+
+### Rebuilding the Android app
+
+The [Install on Android](#install-on-android) APK is an [EAS Build](https://docs.expo.dev/build/introduction/) using the `preview` profile in `eas.json`. To produce a fresh APK (a new install page and download link):
+
+```
+npx eas-cli build -p android --profile preview
 ```
 
 ---

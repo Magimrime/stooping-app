@@ -16,6 +16,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "org.berkeleystooping.stooping",
       "adaptiveIcon": {
         "backgroundColor": "#FFF8E7",
         "foregroundImage": "./assets/adaptive-icon.png"
@@ -33,6 +34,18 @@
           "color": "#4A7C59"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "4db10d18-70ec-4528-8567-b3b09210ff62"
+      }
+    },
+    "owner": "magimrime",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/4db10d18-70ec-4528-8567-b3b09210ff62"
+    }
   }
 }

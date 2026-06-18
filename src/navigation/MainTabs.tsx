@@ -1,6 +1,5 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import type { BottomTabBarButtonProps } from "@react-navigation/bottom-tabs";
-import { Pressable } from "react-native";
+import { PlatformPressable } from "@react-navigation/elements";
 import { colors } from "../theme";
 import { Icon, type IconName } from "../components";
 import { CollectionsScreen, GridScreen, HomeScreen, StrollScreen } from "../screens";
@@ -14,32 +13,6 @@ function tabIcon(base: IconName, filled: IconName) {
   );
 }
 
-// Subtle, contained press feedback — replaces the default full-tab ripple.
-function TabBarButton({
-  children,
-  style,
-  onPress,
-  onLongPress,
-  accessibilityState,
-  accessibilityLabel,
-  testID,
-}: BottomTabBarButtonProps) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={accessibilityState}
-      accessibilityLabel={accessibilityLabel}
-      testID={testID}
-      onPress={onPress}
-      onLongPress={onLongPress}
-      android_ripple={null}
-      style={({ pressed }) => [style, { opacity: pressed ? 0.6 : 1 }]}
-    >
-      {children}
-    </Pressable>
-  );
-}
-
 export default function MainTabs() {
   return (
     <Tab.Navigator
@@ -48,7 +21,10 @@ export default function MainTabs() {
         tabBarStyle: { backgroundColor: "#fff", borderTopColor: colors.line },
         tabBarActiveTintColor: colors.green,
         tabBarInactiveTintColor: colors.inkFaint,
-        tabBarButton: (props) => <TabBarButton {...props} />,
+        // Default tab button layout, but with a transparent (no) ripple + gentle fade.
+        tabBarButton: (props) => (
+          <PlatformPressable {...props} pressColor="transparent" pressOpacity={0.6} />
+        ),
       }}
     >
       <Tab.Screen

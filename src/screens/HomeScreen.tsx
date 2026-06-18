@@ -8,6 +8,7 @@ import { fetchCategories } from "../api/shopify";
 import AppHeader from "../components/AppHeader";
 import Button from "../components/Button";
 import CategoryCard from "../components/CategoryCard";
+import Footer from "../components/Footer";
 import Icon, { type IconName } from "../components/Icon";
 import { colors, serif } from "../theme/colors";
 import type { Collection, RootStackParamList } from "../types";
@@ -103,7 +104,7 @@ export default function HomeScreen() {
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-white">
       <AppHeader />
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
+      <ScrollView showsVerticalScrollIndicator={false}>
         {/* Hero */}
         <View className="bg-brand-green px-6 pb-8 pt-10">
           <Text className="text-center text-4xl leading-tight text-white" style={{ fontFamily: serif }}>
@@ -203,11 +204,14 @@ export default function HomeScreen() {
           <PartnerRow key={p.name} {...p} />
         ))}
 
-        {/* Footer CTAs */}
-        <View className="mt-4 flex-row gap-3 px-4">
+        {/* Quick CTAs */}
+        <View className="mb-8 mt-4 flex-row gap-3 px-4">
           <MiniLink icon="heart-outline" label="Donate" onPress={() => navigation.navigate("Donate")} />
           <MiniLink icon="leaf-outline" label="Our story" onPress={() => navigation.navigate("About")} />
         </View>
+
+        {/* Site-style footer */}
+        <Footer />
       </ScrollView>
     </SafeAreaView>
   );

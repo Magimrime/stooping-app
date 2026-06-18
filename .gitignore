@@ -39,3 +39,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# scratch / temp screenshots
+.tmp*
+.expo-export-check/
